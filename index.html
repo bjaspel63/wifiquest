@@ -1,0 +1,4791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wi-Fi Quest | Grade 4 Network Detective</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:#172033;
+}
+
+button,
+input,
+textarea{
+    font-family:inherit;
+}
+
+/* =====================================================
+HEADER
+===================================================== */
+
+header{
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    padding:18px 24px;
+    position:sticky;
+    top:0;
+    z-index:50;
+}
+
+.top{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.brand{
+    font-size:27px;
+    font-weight:900;
+}
+
+.tag{
+    font-size:13px;
+    opacity:.9;
+    margin-top:3px;
+}
+
+.progress{
+    width:330px;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    margin-bottom:6px;
+}
+
+.bar{
+    height:9px;
+    background:#ffffff44;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.bar i{
+    display:block;
+    width:0;
+    height:100%;
+    background:white;
+    transition:.4s;
+}
+
+/* =====================================================
+NAVIGATION
+===================================================== */
+
+nav{
+    background:white;
+    border-bottom:1px solid #dce2ef;
+    overflow:auto;
+    position:sticky;
+    top:78px;
+    z-index:40;
+}
+
+.nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    gap:5px;
+    padding:8px;
+}
+
+.nav button{
+    border:0;
+    background:none;
+    padding:10px 13px;
+    border-radius:10px;
+    color:#667085;
+    cursor:pointer;
+    white-space:nowrap;
+    font-weight:700;
+}
+
+.nav button:hover{
+    background:#f1f5f9;
+}
+
+.nav button.active{
+    background:#dbeafe;
+    color:#2563eb;
+}
+
+.nav button.locked{
+    color:#b6bdc9;
+    cursor:not-allowed;
+}
+
+/* =====================================================
+MAIN
+===================================================== */
+
+main{
+    max-width:1200px;
+    margin:auto;
+    padding:28px 18px 80px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+    animation:pageIn .35s ease;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:translateY(8px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.hero,
+.card{
+    background:white;
+    border:1px solid #dce2ef;
+    border-radius:18px;
+    padding:24px;
+    box-shadow:0 8px 25px #1d293910;
+}
+
+.hero{
+    background:linear-gradient(135deg,#eff6ff,#f5f3ff);
+}
+
+h1{
+    font-size:42px;
+    margin:10px 0;
+}
+
+h2{
+    font-size:30px;
+    margin:0 0 8px;
+}
+
+h3{
+    margin-top:0;
+}
+
+.muted{
+    color:#667085;
+    line-height:1.6;
+}
+
+/* =====================================================
+BUTTONS
+===================================================== */
+
+.btn{
+    border:0;
+    border-radius:11px;
+    padding:12px 18px;
+    font-weight:800;
+    cursor:pointer;
+    margin:4px;
+    transition:.2s;
+}
+
+.btn:hover:not(:disabled){
+    transform:translateY(-2px);
+    box-shadow:0 5px 14px #0002;
+}
+
+.primary{
+    background:#2563eb;
+    color:white;
+}
+
+.primary:disabled{
+    background:#cbd5e1;
+    color:#64748b;
+    cursor:not-allowed;
+}
+
+.secondary{
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+.success{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.danger{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.btn:disabled{
+    opacity:.75;
+}
+
+/* =====================================================
+MISSION MAP
+===================================================== */
+
+.mission-map{
+    margin:22px 0;
+    padding:18px;
+    background:white;
+    border:1px solid #dce2ef;
+    border-radius:18px;
+}
+
+.map-title{
+    font-weight:900;
+    color:#475467;
+    margin-bottom:15px;
+}
+
+.mission-track{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.mission-step{
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.mission-circle{
+    width:43px;
+    height:43px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#e2e8f0;
+    color:#64748b;
+    font-weight:900;
+    position:relative;
+}
+
+.mission-circle.done{
+    background:#22c55e;
+    color:white;
+}
+
+.mission-circle.current{
+    background:#2563eb;
+    color:white;
+    box-shadow:0 0 0 5px #dbeafe;
+}
+
+.mission-circle.locked{
+    background:#f1f5f9;
+    color:#cbd5e1;
+}
+
+.mission-arrow{
+    color:#94a3b8;
+    font-size:22px;
+    font-weight:900;
+}
+
+/* =====================================================
+FLOW
+===================================================== */
+
+.big-flow{
+    margin:28px 0;
+    padding:22px;
+    background:#fff;
+    border:2px solid #bfdbfe;
+    border-radius:18px;
+}
+
+.flow-title{
+    text-align:center;
+    font-size:14px;
+    color:#2563eb;
+    font-weight:900;
+    margin-bottom:20px;
+}
+
+.flow{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.flow-node{
+    width:140px;
+    min-height:145px;
+    background:#f8fafc;
+    border:2px solid #cbd5e1;
+    border-radius:15px;
+    text-align:center;
+    padding:12px;
+}
+
+.flow-icon{
+    font-size:42px;
+}
+
+.flow-name{
+    font-weight:800;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.flow-desc{
+    color:#667085;
+    font-size:11px;
+    margin-top:7px;
+    line-height:1.4;
+}
+
+.arrow{
+    font-size:30px;
+    font-weight:900;
+    color:#2563eb;
+}
+
+.lan-label{
+    background:#dbeafe;
+    color:#1d4ed8;
+    padding:7px 12px;
+    border-radius:20px;
+    display:inline-block;
+    font-size:12px;
+    font-weight:900;
+    margin-bottom:12px;
+}
+
+.internet-label{
+    background:#dcfce7;
+    color:#166534;
+    padding:7px 12px;
+    border-radius:20px;
+    display:inline-block;
+    font-size:12px;
+    font-weight:900;
+    margin-top:18px;
+    margin-bottom:12px;
+}
+
+/* =====================================================
+CARDS
+===================================================== */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:18px;
+}
+
+/* =====================================================
+QUIZ
+===================================================== */
+
+.quiz-card{
+    max-width:700px;
+    margin:22px auto;
+}
+
+.choice{
+    display:block;
+    width:100%;
+    padding:15px;
+    margin:9px 0;
+    background:white;
+    border:2px solid #e2e8f0;
+    border-radius:12px;
+    cursor:pointer;
+    text-align:left;
+    font-size:15px;
+    font-weight:600;
+}
+
+.choice:hover{
+    border-color:#60a5fa;
+    background:#eff6ff;
+}
+
+.choice:disabled{
+    cursor:not-allowed;
+}
+
+.choice.good{
+    background:#ecfdf3;
+    border-color:#22c55e;
+}
+
+.choice.bad{
+    background:#fff1f2;
+    border-color:#ef4444;
+}
+
+/* =====================================================
+FEEDBACK
+===================================================== */
+
+.feedback{
+    display:none;
+    padding:13px;
+    border-radius:11px;
+    margin-top:12px;
+    font-weight:600;
+    line-height:1.5;
+}
+
+.feedback.show{
+    display:block;
+}
+
+.feedback.good{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.feedback.bad{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.feedback.info{
+    background:#eff6ff;
+    color:#1e40af;
+}
+
+/* =====================================================
+POINT POPUP
+===================================================== */
+
+.point-popup{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+    z-index:100;
+    opacity:0;
+}
+
+.point-popup.show{
+    animation:popup .9s ease forwards;
+}
+
+.point-box{
+    background:white;
+    border-radius:25px;
+    padding:35px 60px;
+    box-shadow:0 20px 70px #0004;
+    text-align:center;
+    border:4px solid #60a5fa;
+}
+
+.point-number{
+    font-size:55px;
+    font-weight:900;
+    color:#2563eb;
+}
+
+.point-label{
+    font-size:18px;
+    font-weight:800;
+}
+
+@keyframes popup{
+
+    0%{
+        opacity:0;
+        transform:scale(.5);
+    }
+
+    25%{
+        opacity:1;
+        transform:scale(1.05);
+    }
+
+    70%{
+        opacity:1;
+        transform:scale(1);
+    }
+
+    100%{
+        opacity:0;
+        transform:scale(1);
+    }
+
+}
+
+/* =====================================================
+WIFI
+===================================================== */
+
+.wifi-signal{
+    text-align:center;
+    margin:25px 0;
+}
+
+.device{
+    font-size:75px;
+}
+
+.signal{
+    font-size:45px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+
+    50%{
+        transform:scale(1.12);
+    }
+
+}
+
+/* =====================================================
+BUILDER
+===================================================== */
+
+.builder{
+    display:grid;
+    grid-template-columns:215px 1fr;
+    gap:16px;
+}
+
+.tools{
+    background:white;
+    border:1px solid #dce2ef;
+    border-radius:16px;
+    padding:14px;
+}
+
+.tool{
+    background:#f8fafc;
+    border:2px solid #e2e8f0;
+    border-radius:11px;
+    padding:12px;
+    margin:8px 0;
+    cursor:grab;
+    font-weight:800;
+    transition:.2s;
+}
+
+.tool:hover{
+    border-color:#60a5fa;
+    background:#eff6ff;
+    transform:translateX(3px);
+}
+
+.canvas{
+    height:560px;
+    position:relative;
+    overflow:hidden;
+    background:white;
+    border:1px solid #dce2ef;
+    border-radius:16px;
+
+    background-image:
+    radial-gradient(#dbe2ea 1px,transparent 1px);
+
+    background-size:22px 22px;
+}
+
+.node{
+    position:absolute;
+    width:140px;
+    text-align:center;
+    background:white;
+    border:2px solid #bfdbfe;
+    border-radius:15px;
+    padding:10px;
+    box-shadow:0 5px 15px #0001;
+    z-index:3;
+    user-select:none;
+    touch-action:none;
+}
+
+.node.selected{
+    border-color:#2563eb;
+    outline:4px solid #dbeafe;
+}
+
+.node-icon{
+    font-size:32px;
+}
+
+.node small{
+    color:#667085;
+    font-size:10px;
+}
+
+.links{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:1;
+}
+
+.builder-tip{
+    background:#eff6ff;
+    border:2px solid #bfdbfe;
+    color:#1e40af;
+    border-radius:12px;
+    padding:14px;
+    margin-bottom:16px;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.builder-success{
+    font-size:18px;
+    font-weight:900;
+}
+
+/* =====================================================
+TRACE
+===================================================== */
+
+.sim{
+    background:#111827;
+    color:white;
+    border-radius:18px;
+    padding:24px;
+    margin-top:20px;
+}
+
+.sim-status{
+    font-size:18px;
+    font-weight:800;
+    min-height:30px;
+}
+
+.sim-track{
+    height:10px;
+    background:#374151;
+    border-radius:20px;
+    margin:65px 30px 45px;
+    position:relative;
+}
+
+.sim-packet{
+    position:absolute;
+    left:0;
+    top:-23px;
+    font-size:38px;
+    transition:left .9s ease;
+}
+
+.sim-stages{
+    display:flex;
+    justify-content:space-between;
+    text-align:center;
+    gap:4px;
+}
+
+.sim-stage{
+    font-size:11px;
+    width:16%;
+}
+
+.sim-stage b{
+    display:block;
+    font-size:29px;
+}
+
+.packet-return{
+    color:#86efac;
+}
+
+/* =====================================================
+SORTING
+===================================================== */
+
+.sort-area{
+    margin-top:22px;
+}
+
+.sort-bank{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:18px;
+    background:#f8fafc;
+    border:2px dashed #cbd5e1;
+    border-radius:14px;
+    min-height:80px;
+}
+
+.sort-item{
+    padding:12px 15px;
+    background:white;
+    border:2px solid #bfdbfe;
+    border-radius:11px;
+    font-weight:800;
+    cursor:grab;
+    box-shadow:0 3px 8px #0001;
+}
+
+.sort-item:hover{
+    background:#eff6ff;
+}
+
+.sort-slots{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:8px;
+    margin-top:14px;
+}
+
+.sort-slot{
+    min-height:105px;
+    border:2px dashed #cbd5e1;
+    border-radius:12px;
+    padding:8px;
+    background:white;
+    text-align:center;
+}
+
+.sort-slot-number{
+    width:27px;
+    height:27px;
+    margin:auto;
+    border-radius:50%;
+    background:#e2e8f0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:900;
+    color:#64748b;
+}
+
+.sort-slot.over{
+    border-color:#2563eb;
+    background:#eff6ff;
+}
+
+.sort-slot .sort-item{
+    margin-top:8px;
+    font-size:12px;
+    padding:8px;
+}
+
+/* =====================================================
+REVIEW
+===================================================== */
+
+.review-list{
+    display:grid;
+    gap:10px;
+    margin-top:18px;
+}
+
+.review-item{
+    padding:16px;
+    border-radius:12px;
+    background:#f8fafc;
+    border:2px solid #e2e8f0;
+    font-size:16px;
+}
+
+.review-number{
+    display:inline-flex;
+    width:30px;
+    height:30px;
+    align-items:center;
+    justify-content:center;
+    background:#dbeafe;
+    color:#1d4ed8;
+    border-radius:50%;
+    font-weight:900;
+    margin-right:8px;
+}
+
+/* =====================================================
+BADGES
+===================================================== */
+
+.badges{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-top:18px;
+}
+
+.badge{
+    text-align:center;
+    background:#f8fafc;
+    border:2px solid #e2e8f0;
+    border-radius:14px;
+    padding:15px 8px;
+    opacity:.35;
+    filter:grayscale(1);
+    transition:.3s;
+}
+
+.badge.unlocked{
+    opacity:1;
+    filter:none;
+    border-color:#facc15;
+    background:#fffbeb;
+    box-shadow:0 5px 18px #facc1533;
+}
+
+.badge-icon{
+    font-size:38px;
+}
+
+.badge-name{
+    font-weight:900;
+    font-size:12px;
+    margin-top:5px;
+}
+
+.badge-desc{
+    color:#667085;
+    font-size:10px;
+    margin-top:4px;
+}
+
+/* =====================================================
+FINAL
+===================================================== */
+
+.two{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-top:18px;
+}
+
+.score{
+    font-size:62px;
+    font-weight:900;
+    color:#2563eb;
+    text-align:center;
+}
+
+textarea{
+    width:100%;
+    min-height:170px;
+    padding:13px;
+    border:1px solid #dce2ef;
+    border-radius:11px;
+    resize:vertical;
+    font-family:Arial,sans-serif;
+    font-size:15px;
+}
+
+textarea:focus,
+input:focus{
+    outline:3px solid #dbeafe;
+    border-color:#2563eb;
+}
+
+.check-item{
+    display:block;
+    padding:12px;
+    background:#f8fafc;
+    border-radius:10px;
+    margin:7px 0;
+    cursor:pointer;
+}
+
+.check-item input{
+    transform:scale(1.3);
+    margin-right:10px;
+}
+
+/* =====================================================
+MISSION LABEL
+===================================================== */
+
+.mission-label{
+    display:inline-block;
+    background:#dbeafe;
+    color:#1d4ed8;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:900;
+    margin-bottom:10px;
+}
+
+/* =====================================================
+NAME INPUT MODAL
+===================================================== */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#172033aa;
+    z-index:200;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:min(500px,100%);
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 20px 70px #0005;
+    text-align:center;
+    animation:modalIn .25s ease;
+}
+
+@keyframes modalIn{
+    from{
+        opacity:0;
+        transform:scale(.9);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.modal-box input{
+    width:100%;
+    padding:14px;
+    border:2px solid #cbd5e1;
+    border-radius:10px;
+    font-size:17px;
+    margin:15px 0;
+}
+
+/* =====================================================
+CERTIFICATE
+===================================================== */
+
+.certificate-area{
+    display:none;
+    margin-top:25px;
+}
+
+.certificate{
+    max-width:850px;
+    margin:0 auto;
+    padding:55px;
+    background:white;
+    border:10px solid #2563eb;
+    border-radius:25px;
+    text-align:center;
+    position:relative;
+    box-shadow:0 15px 50px #0002;
+}
+
+.certificate:before{
+    content:"";
+    position:absolute;
+    inset:12px;
+    border:2px dashed #7c3aed;
+    border-radius:16px;
+    pointer-events:none;
+}
+
+.certificate-content{
+    position:relative;
+    z-index:2;
+}
+
+.certificate-icon{
+    font-size:70px;
+}
+
+.certificate-title{
+    font-size:42px;
+    font-weight:900;
+    color:#2563eb;
+    margin:10px 0;
+}
+
+.certificate-subtitle{
+    font-size:18px;
+    color:#667085;
+}
+
+.student-name{
+    font-size:38px;
+    font-weight:900;
+    color:#172033;
+    margin:25px 0 10px;
+}
+
+.final-score{
+    font-size:80px;
+    font-weight:900;
+    color:#7c3aed;
+    margin:15px 0;
+}
+
+.certificate-message{
+    font-size:17px;
+    color:#475467;
+    line-height:1.6;
+    max-width:650px;
+    margin:20px auto;
+}
+
+.certificate-explanation{
+    background:#f8fafc;
+    border-radius:14px;
+    padding:18px;
+    margin-top:20px;
+    text-align:left;
+    font-size:15px;
+    line-height:1.6;
+}
+
+.certificate-badges{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:20px;
+}
+
+.certificate-badge{
+    background:#fffbeb;
+    border:2px solid #facc15;
+    border-radius:12px;
+    padding:10px 14px;
+    font-weight:800;
+}
+
+.certificate-date{
+    margin-top:25px;
+    color:#667085;
+    font-size:13px;
+}
+
+/* =====================================================
+SUCCESS BANNER
+===================================================== */
+
+.completion-banner{
+    display:none;
+    padding:18px;
+    margin:18px 0;
+    background:#dcfce7;
+    color:#166534;
+    border:2px solid #86efac;
+    border-radius:15px;
+    text-align:center;
+    font-weight:800;
+}
+
+.completion-banner.show{
+    display:block;
+    animation:pageIn .4s ease;
+}
+
+/* =====================================================
+RESPONSIVE
+===================================================== */
+
+@media(max-width:900px){
+
+    .grid,
+    .two{
+        grid-template-columns:1fr;
+    }
+
+    .builder{
+        grid-template-columns:1fr;
+    }
+
+    .badges{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .sort-slots{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+}
+
+@media(max-width:800px){
+
+    .progress{
+        display:none;
+    }
+
+    h1{
+        font-size:32px;
+    }
+
+    .flow{
+        flex-direction:column;
+    }
+
+    .arrow{
+        transform:rotate(90deg);
+    }
+
+    .certificate{
+        padding:30px 18px;
+    }
+
+    .certificate-title{
+        font-size:30px;
+    }
+
+    .student-name{
+        font-size:28px;
+    }
+
+    .final-score{
+        font-size:60px;
+    }
+
+    .mission-track{
+        gap:5px;
+    }
+
+    .mission-arrow{
+        font-size:15px;
+    }
+
+    .mission-circle{
+        width:36px;
+        height:36px;
+        font-size:12px;
+    }
+
+}
+
+@media(max-width:550px){
+
+    .sort-slots{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .badges{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+/* =====================================================
+PRINT
+===================================================== */
+
+@media print{
+
+    body{
+        background:white;
+    }
+
+    header,
+    nav,
+    main,
+    .modal{
+        display:none !important;
+    }
+
+    #certificateArea{
+        display:block !important;
+    }
+
+    .certificate-area{
+        margin:0;
+    }
+
+    .certificate{
+        box-shadow:none;
+        margin:0 auto;
+    }
+
+    .certificate-buttons{
+        display:none !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =====================================================
+HEADER
+===================================================== -->
+
+<header>
+
+<div class="top">
+
+<div>
+
+<div class="brand">
+📶 Wi-Fi Quest
+</div>
+
+<div class="tag">
+Grade 4 Network Detective
+</div>
+
+</div>
+
+<div class="progress">
+
+<div class="stats">
+
+<span id="progressText">
+1 of 6
+</span>
+
+<span id="scoreText">
+Score: 0
+</span>
+
+</div>
+
+<div class="bar">
+
+<i id="progressBar"></i>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- =====================================================
+NAVIGATION
+===================================================== -->
+
+<nav>
+
+<div class="nav">
+
+<button class="active" data-page="home">
+🏠 Start
+</button>
+
+<button data-page="wifi" id="navWifi">
+📶 Mission 1
+</button>
+
+<button data-page="builder" id="navBuilder">
+🗺️ Mission 2
+</button>
+
+<button data-page="trace" id="navTrace">
+📦 Mission 3
+</button>
+
+<button data-page="bug" id="navBug">
+🐛 Mission 4
+</button>
+
+<button data-page="finish" id="navFinish">
+🏆 Finish
+</button>
+
+</div>
+
+</nav>
+
+
+<main>
+
+
+<!-- =====================================================
+MISSION MAP
+===================================================== -->
+
+<div class="mission-map">
+
+<div class="map-title">
+🗺️ NETWORK DETECTIVE MISSION MAP
+</div>
+
+<div class="mission-track">
+
+<div class="mission-step">
+<div id="mapHome" class="mission-circle current">🏠</div>
+</div>
+
+<div class="mission-arrow">→</div>
+
+<div class="mission-step">
+<div id="mapWifi" class="mission-circle locked">1</div>
+</div>
+
+<div class="mission-arrow">→</div>
+
+<div class="mission-step">
+<div id="mapBuilder" class="mission-circle locked">2</div>
+</div>
+
+<div class="mission-arrow">→</div>
+
+<div class="mission-step">
+<div id="mapTrace" class="mission-circle locked">3</div>
+</div>
+
+<div class="mission-arrow">→</div>
+
+<div class="mission-step">
+<div id="mapBug" class="mission-circle locked">4</div>
+</div>
+
+<div class="mission-arrow">→</div>
+
+<div class="mission-step">
+<div id="mapFinish" class="mission-circle locked">🏆</div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+START
+===================================================== -->
+
+<section id="home" class="page active">
+
+<div class="hero">
+
+<div style="font-weight:900;color:#2563eb;">
+GRADE 4 NETWORK MISSION
+</div>
+
+<h1>
+📶 Where Does My Wi-Fi Search Go?
+</h1>
+
+<p class="muted">
+
+When you use a Chromebook at school,
+your search travels through several parts of a network.
+
+Let's become Network Detectives!
+
+</p>
+
+
+<div class="big-flow">
+
+<div class="flow-title">
+THE WI-FI JOURNEY
+</div>
+
+<span class="lan-label">
+🏫 SCHOOL NETWORK
+</span>
+
+<div class="flow">
+
+<div class="flow-node">
+<div class="flow-icon">💻</div>
+<div class="flow-name">Chromebook</div>
+<div class="flow-desc">Your device starts the search.</div>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="flow-node">
+<div class="flow-icon">📡</div>
+<div class="flow-name">Wi-Fi Access Point</div>
+<div class="flow-desc">Connects your Chromebook wirelessly.</div>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="flow-node">
+<div class="flow-icon">🔀</div>
+<div class="flow-name">Network Switch</div>
+<div class="flow-desc">Connects equipment inside the school network.</div>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="flow-node">
+<div class="flow-icon">📡</div>
+<div class="flow-name">Router</div>
+<div class="flow-desc">Sends the request toward other networks.</div>
+</div>
+
+</div>
+
+<div style="text-align:center">
+
+<span class="internet-label">
+🌍 OUTSIDE THE SCHOOL
+</span>
+
+</div>
+
+<div class="flow">
+
+<div class="flow-node">
+<div class="flow-icon">🌍</div>
+<div class="flow-name">Internet</div>
+<div class="flow-desc">Many connected networks around the world.</div>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="flow-node">
+<div class="flow-icon">☁️</div>
+<div class="flow-name">Website Server</div>
+<div class="flow-desc">A computer that provides the website.</div>
+</div>
+
+</div>
+
+</div>
+
+
+<button class="btn primary" onclick="go('wifi')">
+Start Mission →
+</button>
+
+</div>
+
+
+<div class="grid">
+
+<div class="card">
+<h3>📡 Wi-Fi Access Point</h3>
+<p class="muted">
+Lets wireless devices connect to the school network.
+</p>
+</div>
+
+<div class="card">
+<h3>🔀 Network Switch</h3>
+<p class="muted">
+Connects devices and network equipment inside the school.
+</p>
+</div>
+
+<div class="card">
+<h3>📡 Router</h3>
+<p class="muted">
+Helps information travel from the school network to other networks.
+</p>
+</div>
+
+<div class="card">
+<h3>🌍 Internet</h3>
+<p class="muted">
+A giant collection of connected networks.
+</p>
+</div>
+
+<div class="card">
+<h3>☁️ Website Server</h3>
+<p class="muted">
+A computer that stores or provides a website.
+</p>
+</div>
+
+<div class="card">
+<h3>📦 Data Packet</h3>
+<p class="muted">
+A small piece of information traveling through a network.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+MISSION 1
+===================================================== -->
+
+<section id="wifi" class="page">
+
+<div class="mission-label">
+MISSION 1
+</div>
+
+<h2>
+📶 Meet Wi-Fi
+</h2>
+
+<p class="muted">
+Before you build the school network,
+let's understand how Wi-Fi connects your Chromebook.
+</p>
+
+
+<div class="card">
+
+<h3>
+✉️ Think About Sending a Letter
+</h3>
+
+<p class="muted">
+
+Imagine you want to send a letter to a friend in another country.
+
+You put your message inside an envelope,
+write the destination address,
+and give it to the postal system.
+
+The letter can travel through many postal stations
+until it reaches your friend.
+
+</p>
+
+
+<div class="big-flow">
+
+<div class="flow">
+
+<div class="flow-node">
+<div class="flow-icon">✉️</div>
+<div class="flow-name">Your Letter</div>
+<div class="flow-desc">Your message is prepared.</div>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="flow-node">
+<div class="flow-icon">📮</div>
+<div class="flow-name">Postal Station</div>
+<div class="flow-desc">The letter enters the postal system.</div>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="flow-node">
+<div class="flow-icon">🌍</div>
+<div class="flow-name">Other Places</div>
+<div class="flow-desc">The letter travels between locations.</div>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="flow-node">
+<div class="flow-icon">🏠</div>
+<div class="flow-name">Friend</div>
+<div class="flow-desc">The message arrives.</div>
+</div>
+
+</div>
+
+</div>
+
+
+<h3>
+💻 Sending Information on the Internet
+</h3>
+
+<p class="muted">
+
+A computer does something similar.
+
+Instead of a paper letter,
+your Chromebook sends information as small pieces called
+<strong>data packets</strong>.
+
+These packets travel through network equipment
+until they reach the website server.
+
+</p>
+
+</div>
+
+
+<div class="card wifi-signal">
+
+<div class="device">💻</div>
+
+<div class="signal">📶</div>
+
+<div style="font-size:55px">📡</div>
+
+<h3>
+Chromebook → Wi-Fi Access Point
+</h3>
+
+<p class="muted">
+
+Wi-Fi allows your Chromebook to communicate
+with the school's network without using a network cable.
+
+</p>
+
+</div>
+
+
+<div class="card quiz-card">
+
+<h3>
+🧠 Quick Check
+</h3>
+
+<p>
+<strong>
+What does Wi-Fi allow your Chromebook to do?
+</strong>
+</p>
+
+
+<button class="choice" onclick="wifiQuiz(this,true)">
+📶 Connect to a network without a cable
+</button>
+
+<button class="choice" onclick="wifiQuiz(this,false)">
+🔋 Charge the Chromebook
+</button>
+
+<button class="choice" onclick="wifiQuiz(this,false)">
+🖨️ Turn the Chromebook into a printer
+</button>
+
+
+<div id="wifiFeedback" class="feedback"></div>
+
+
+<div style="text-align:center;margin-top:20px;">
+
+<button id="wifiNext" class="btn primary" disabled onclick="go('builder')">
+Next: Build the Network →
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+MISSION 2
+===================================================== -->
+
+<section id="builder" class="page">
+
+<div class="mission-label">
+MISSION 2
+</div>
+
+<h2>
+🗺️ Build the School Network
+</h2>
+
+<p class="muted">
+
+Drag the network parts onto the map.
+
+Then click one part and another part to connect them.
+
+<strong>
+Build a complete path from the Chromebook to the Website Server.
+</strong>
+
+</p>
+
+
+<div class="builder-tip">
+
+💡 <strong>Network Detective Tip:</strong>
+
+Think about how a search leaves your Chromebook,
+moves through the school network,
+and reaches the Internet.
+
+<br><br>
+
+<strong>
+Click the starting device first, then click the device it sends information to.
+</strong>
+
+<br><br>
+
+➡️ The arrowhead shows the direction of the connection.
+
+</div>
+
+
+<div class="builder">
+
+<div class="tools">
+
+<h3>
+🔧 Network Parts
+</h3>
+
+
+<div class="tool" draggable="true" data-type="chromebook">
+💻 Chromebook
+</div>
+
+<div class="tool" draggable="true" data-type="ap">
+📡 Wi-Fi Access Point
+</div>
+
+<div class="tool" draggable="true" data-type="switch">
+🔀 Network Switch
+</div>
+
+<div class="tool" draggable="true" data-type="router">
+📡 Router
+</div>
+
+<div class="tool" draggable="true" data-type="internet">
+🌍 Internet
+</div>
+
+<div class="tool" draggable="true" data-type="server">
+☁️ Website Server
+</div>
+
+
+<br>
+
+<button class="btn secondary" onclick="clearMap()">
+🔄 Clear Map
+</button>
+
+<button class="btn success" onclick="checkMap()">
+✅ Check Network
+</button>
+
+</div>
+
+
+<div>
+
+<div id="canvas" class="canvas">
+
+<svg id="svg" class="links">
+
+<defs>
+
+<marker
+id="arrow"
+markerWidth="14"
+markerHeight="14"
+refX="11"
+refY="7"
+orient="auto"
+markerUnits="userSpaceOnUse">
+
+<path
+d="M0,0 L14,7 L0,14 Z"
+fill="#2563eb">
+</path>
+
+</marker>
+
+</defs>
+
+</svg>
+
+</div>
+
+
+<div id="builderFeedback" class="feedback"></div>
+
+
+<div style="text-align:center;margin-top:14px;">
+
+<button id="builderNext" class="btn primary" disabled onclick="go('trace')">
+Next: Mission 3 →
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+MISSION 3
+===================================================== -->
+
+<section id="trace" class="page">
+
+<div class="mission-label">
+MISSION 3
+</div>
+
+<h2>
+📦 Send the Search
+</h2>
+
+<p class="muted">
+
+Watch a search travel through the network.
+
+<strong>
+You must click "Send Search" and wait for the journey to finish before Mission 4 unlocks.
+</strong>
+
+</p>
+
+
+<div class="card">
+
+<h3>
+🔎 A Student Searches:
+</h3>
+
+<div style="
+font-size:22px;
+font-weight:800;
+padding:18px;
+background:#eff6ff;
+border-radius:12px;
+text-align:center;
+">
+
+"What is the largest ocean?"
+
+</div>
+
+</div>
+
+
+<div class="sim">
+
+<div id="simStatus" class="sim-status">
+
+Click "Send Search" to watch the journey.
+
+</div>
+
+
+<div class="sim-track">
+
+<div id="simPacket" class="sim-packet">
+📦
+</div>
+
+</div>
+
+
+<div class="sim-stages">
+
+<div class="sim-stage">
+<b>💻</b>
+Chromebook
+</div>
+
+<div class="sim-stage">
+<b>📡</b>
+Wi-Fi
+</div>
+
+<div class="sim-stage">
+<b>🔀</b>
+Switch
+</div>
+
+<div class="sim-stage">
+<b>📡</b>
+Router
+</div>
+
+<div class="sim-stage">
+<b>🌍</b>
+Internet
+</div>
+
+<div class="sim-stage">
+<b>☁️</b>
+Server
+</div>
+
+</div>
+
+</div>
+
+
+<div style="text-align:center;margin-top:18px;">
+
+<button id="sendSearchBtn" class="btn secondary" onclick="runPacket()">
+🚀 Send Search
+</button>
+
+</div>
+
+
+<div id="traceCompleteBanner" class="completion-banner">
+
+🎉 <strong>Mission 3 Complete!</strong><br>
+Your search reached the Website Server and the answer came back.
+Mission 4 is now unlocked!
+
+</div>
+
+
+<!-- TWO-WAY JOURNEY -->
+
+<div class="card" style="margin-top:20px">
+
+<h3>
+🔄 Two-Way Journey
+</h3>
+
+<p class="muted">
+A real web request is not just a one-way trip.
+The request goes to the server, and the server sends information back.
+</p>
+
+<div class="review-list">
+
+<div class="review-item">
+<span class="review-number">1</span>
+📤 <strong>Request:</strong> Chromebook → Website Server
+</div>
+
+<div class="review-item">
+<span class="review-number">2</span>
+📥 <strong>Response:</strong> Website Server → Chromebook
+</div>
+
+</div>
+
+</div>
+
+
+<!-- SORTING ACTIVITY -->
+
+<div class="card sort-area">
+
+<h3>
+🧩 Bonus Challenge: Put the Journey in Order
+</h3>
+
+<p class="muted">
+Drag each network part into the correct position.
+This helps you remember the path.
+</p>
+
+
+<div id="sortBank" class="sort-bank">
+
+<div class="sort-item" draggable="true" data-sort="1">
+💻 Chromebook
+</div>
+
+<div class="sort-item" draggable="true" data-sort="2">
+📡 Wi-Fi
+</div>
+
+<div class="sort-item" draggable="true" data-sort="3">
+🔀 Switch
+</div>
+
+<div class="sort-item" draggable="true" data-sort="4">
+📡 Router
+</div>
+
+<div class="sort-item" draggable="true" data-sort="5">
+🌍 Internet
+</div>
+
+<div class="sort-item" draggable="true" data-sort="6">
+☁️ Server
+</div>
+
+</div>
+
+
+<div id="sortSlots" class="sort-slots">
+
+<div class="sort-slot" data-position="1">
+<div class="sort-slot-number">1</div>
+</div>
+
+<div class="sort-slot" data-position="2">
+<div class="sort-slot-number">2</div>
+</div>
+
+<div class="sort-slot" data-position="3">
+<div class="sort-slot-number">3</div>
+</div>
+
+<div class="sort-slot" data-position="4">
+<div class="sort-slot-number">4</div>
+</div>
+
+<div class="sort-slot" data-position="5">
+<div class="sort-slot-number">5</div>
+</div>
+
+<div class="sort-slot" data-position="6">
+<div class="sort-slot-number">6</div>
+</div>
+
+</div>
+
+
+<div style="text-align:center;margin-top:15px;">
+
+<button class="btn secondary" onclick="checkSorting()">
+🧩 Check Order
+</button>
+
+</div>
+
+
+<div id="sortFeedback" class="feedback"></div>
+
+</div>
+
+
+<div style="text-align:center;margin-top:20px;">
+
+<button id="traceNext" class="btn primary" disabled onclick="go('bug')">
+Next: Mission 4 →
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+MISSION 4
+===================================================== -->
+
+<section id="bug" class="page">
+
+<div class="mission-label">
+MISSION 4
+</div>
+
+<h2>
+🐛 Fix the Network
+</h2>
+
+<p class="muted">
+
+Something is wrong with this network.
+
+Find the connection that points in the wrong direction.
+
+</p>
+
+
+<div class="card"
+style="
+text-align:center;
+font-size:30px;
+padding:35px 15px;
+margin:20px 0;
+">
+
+💻 → 📡 → 🔀 ← 📡 → 🌍 → ☁️
+
+</div>
+
+
+<div class="two">
+
+
+<div class="card">
+
+<h3>
+Which connection is wrong?
+</h3>
+
+
+<button class="choice" onclick="bugAnswer(this,false)">
+💻 → 📡
+</button>
+
+<button class="choice" onclick="bugAnswer(this,true)">
+🔀 ← 📡
+</button>
+
+<button class="choice" onclick="bugAnswer(this,false)">
+📡 → 🌍
+</button>
+
+<button class="choice" onclick="bugAnswer(this,false)">
+🌍 → ☁️
+</button>
+
+
+<div id="bugFeedback" class="feedback"></div>
+
+
+<div style="text-align:center;margin-top:18px;">
+
+<button id="bugNext" class="btn primary" disabled onclick="go('finish')">
+Next: Finish →
+</button>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+💡 Network Detective Hint
+</h3>
+
+<p id="bugWhy" class="muted">
+
+Follow the journey from the Chromebook
+toward the Website Server.
+
+The request should move forward through the network.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+FINISH
+===================================================== -->
+
+<section id="finish" class="page">
+
+<div class="mission-label">
+FINISH
+</div>
+
+<h2>
+🏆 Mission Complete!
+</h2>
+
+<p class="muted">
+
+Complete the final checklist and explain what happens
+when you search for something on your Chromebook.
+
+</p>
+
+
+<div class="two">
+
+
+<div class="card">
+
+<div id="finalScore" class="score">
+0
+</div>
+
+<p style="text-align:center;">
+points
+</p>
+
+<p class="muted" style="text-align:center;">
+
+Maximum Score:
+<strong>100</strong>
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+✍️ Explain Your Wi-Fi Journey
+</h3>
+
+<p class="muted">
+
+Complete this sentence:
+
+<strong>
+"When I search for something on my Chromebook..."
+</strong>
+
+</p>
+
+
+<textarea
+id="summary"
+placeholder="When I search for something on my Chromebook...">
+</textarea>
+
+<div id="summaryHint" class="feedback show info">
+
+✏️ Write your explanation above to unlock your final score.
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="two">
+
+
+<div class="card">
+
+<h3>
+✅ Final Check
+</h3>
+
+
+<label class="check-item">
+
+<input type="checkbox" data-points="2" onchange="checkFinal(this)">
+
+I know what Wi-Fi does.
+
+</label>
+
+
+<label class="check-item">
+
+<input type="checkbox" data-points="2" onchange="checkFinal(this)">
+
+I know what an Access Point does.
+
+</label>
+
+
+<label class="check-item">
+
+<input type="checkbox" data-points="2" onchange="checkFinal(this)">
+
+I know what a Switch does.
+
+</label>
+
+
+<label class="check-item">
+
+<input type="checkbox" data-points="2" onchange="checkFinal(this)">
+
+I know what a Router does.
+
+</label>
+
+
+<label class="check-item">
+
+<input type="checkbox" data-points="2" onchange="checkFinal(this)">
+
+I can trace a search to a Website Server.
+
+</label>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+🏆 Final Score
+</h3>
+
+<p class="muted">
+
+When you finish your explanation,
+click the button below to enter your name
+and create your Network Detective score card.
+
+</p>
+
+
+<button
+id="printBtn"
+class="btn primary"
+disabled
+onclick="createCertificate()">
+
+🏆 Show My Score
+
+</button>
+
+
+<div id="finishFeedback" class="feedback"></div>
+
+</div>
+
+</div>
+
+
+<!-- BADGES -->
+
+<div class="card" style="margin-top:18px">
+
+<h3>
+🏅 Network Detective Badges
+</h3>
+
+<p class="muted">
+Complete challenges to unlock your badges.
+</p>
+
+<div class="badges">
+
+<div id="badgeWifi" class="badge">
+<div class="badge-icon">📶</div>
+<div class="badge-name">Wi-Fi Rookie</div>
+<div class="badge-desc">Complete Mission 1</div>
+</div>
+
+<div id="badgeBuilder" class="badge">
+<div class="badge-icon">🗺️</div>
+<div class="badge-name">Network Builder</div>
+<div class="badge-desc">Build the network</div>
+</div>
+
+<div id="badgePacket" class="badge">
+<div class="badge-icon">📦</div>
+<div class="badge-name">Packet Pilot</div>
+<div class="badge-desc">Send the search</div>
+</div>
+
+<div id="badgeSort" class="badge">
+<div class="badge-icon">🧩</div>
+<div class="badge-name">Path Finder</div>
+<div class="badge-desc">Complete the sorting challenge</div>
+</div>
+
+<div id="badgeBug" class="badge">
+<div class="badge-icon">🐛</div>
+<div class="badge-name">Bug Hunter</div>
+<div class="badge-desc">Fix the network</div>
+</div>
+
+<div id="badgeDetective" class="badge">
+<div class="badge-icon">🏆</div>
+<div class="badge-name">Network Detective</div>
+<div class="badge-desc">Complete the quest</div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CERTIFICATE -->
+
+<div id="certificateArea" class="certificate-area">
+
+<div id="certificate" class="certificate">
+
+<div class="certificate-content">
+
+<div class="certificate-icon">
+📶
+</div>
+
+<div class="certificate-title">
+NETWORK DETECTIVE
+</div>
+
+<div class="certificate-subtitle">
+Grade 4 Wi-Fi Quest Achievement
+</div>
+
+
+<div id="certificateName" class="student-name">
+Student Name
+</div>
+
+
+<div>
+has completed the
+<strong>Wi-Fi Quest</strong>
+</div>
+
+
+<div id="certificateScore" class="final-score">
+0 / 100
+</div>
+
+
+<div class="certificate-message">
+
+🎉 Excellent work!
+
+You explored how a Chromebook connects
+to Wi-Fi, travels through a school network,
+and reaches a Website Server.
+
+</div>
+
+
+<div class="certificate-explanation">
+
+<strong>
+✍️ My Wi-Fi Journey
+</strong>
+
+<br><br>
+
+<span id="certificateExplanation">
+</span>
+
+</div>
+
+
+<div id="certificateBadges" class="certificate-badges">
+</div>
+
+
+<div id="certificateDate" class="certificate-date">
+</div>
+
+</div>
+
+</div>
+
+
+<div class="certificate-buttons"
+style="
+text-align:center;
+margin-top:20px;
+">
+
+<button class="btn success" onclick="savePNG()">
+🖼️ Save Score as PNG
+</button>
+
+</div>
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+<!-- =====================================================
+NAME MODAL
+===================================================== -->
+
+<div id="nameModal" class="modal">
+
+<div class="modal-box">
+
+<div style="font-size:55px;">
+🏆
+</div>
+
+<h2>
+Great Job, Network Detective!
+</h2>
+
+<p class="muted">
+Enter your name to create your score card.
+</p>
+
+<input
+id="studentNameInput"
+type="text"
+maxlength="60"
+placeholder="Enter your name">
+
+<div>
+
+<button class="btn secondary" onclick="closeNameModal()">
+Cancel
+</button>
+
+<button class="btn primary" onclick="finishCertificate()">
+Create Score Card
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+POINT POPUP
+===================================================== -->
+
+<div id="pointPopup" class="point-popup">
+
+<div class="point-box">
+
+<div id="popupNumber" class="point-number">
++10
+</div>
+
+<div class="point-label">
+POINTS!
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+STATE
+===================================================== */
+
+const state={
+
+    score:0,
+
+    wifiComplete:false,
+
+    builderComplete:false,
+
+    traceComplete:false,
+
+    bugComplete:false,
+
+    sortingComplete:false,
+
+    finalChecks:0,
+
+    packetBonus:false,
+
+    badges:[],
+
+    visited:new Set(["home"])
+
+};
+
+
+/* =====================================================
+PAGE ORDER
+===================================================== */
+
+const pages=[
+    "home",
+    "wifi",
+    "builder",
+    "trace",
+    "bug",
+    "finish"
+];
+
+
+/* =====================================================
+NAVIGATION
+===================================================== */
+
+function go(page){
+
+    if(!canAccess(page)){
+
+        alert(
+            "🔒 Complete the previous mission first!"
+        );
+
+        return;
+    }
+
+
+    document
+    .querySelectorAll(".page")
+    .forEach(p=>{
+        p.classList.remove("active");
+    });
+
+
+    document
+    .getElementById(page)
+    .classList.add("active");
+
+
+    document
+    .querySelectorAll(".nav button")
+    .forEach(button=>{
+
+        button.classList.toggle(
+            "active",
+            button.dataset.page===page
+        );
+
+    });
+
+
+    state.visited.add(page);
+
+    updateProgress();
+
+    updateMissionMap();
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+ACCESS CONTROL
+===================================================== */
+
+function canAccess(page){
+
+    if(page==="home")
+        return true;
+
+    if(page==="wifi")
+        return true;
+
+    if(page==="builder")
+        return state.wifiComplete;
+
+    if(page==="trace")
+        return state.builderComplete;
+
+    /*
+       IMPORTANT:
+       Mission 4 is ONLY unlocked after
+       Mission 3 packet simulation finishes.
+    */
+
+    if(page==="bug")
+        return state.traceComplete;
+
+    if(page==="finish")
+        return state.bugComplete;
+
+    return false;
+}
+
+
+/* =====================================================
+NAVIGATION BUTTONS
+===================================================== */
+
+document
+.querySelectorAll(".nav button")
+.forEach(button=>{
+
+    button.onclick=()=>{
+        go(button.dataset.page);
+    };
+
+});
+
+
+/* =====================================================
+NAV DISPLAY
+===================================================== */
+
+function updateNav(){
+
+    document
+    .querySelectorAll(".nav button")
+    .forEach(button=>{
+
+        const page=
+            button.dataset.page;
+
+        if(!canAccess(page)){
+            button.classList.add("locked");
+        }else{
+            button.classList.remove("locked");
+        }
+
+    });
+
+}
+
+
+/* =====================================================
+MISSION MAP
+===================================================== */
+
+function updateMissionMap(){
+
+    const map={
+        home:"mapHome",
+        wifi:"mapWifi",
+        builder:"mapBuilder",
+        trace:"mapTrace",
+        bug:"mapBug",
+        finish:"mapFinish"
+    };
+
+
+    Object.values(map).forEach(id=>{
+
+        const el=
+            document.getElementById(id);
+
+        el.classList.remove(
+            "current",
+            "done",
+            "locked"
+        );
+
+    });
+
+
+    const complete={
+        home:true,
+        wifi:state.wifiComplete,
+        builder:state.builderComplete,
+        trace:state.traceComplete,
+        bug:state.bugComplete,
+        finish:state.bugComplete
+    };
+
+
+    pages.forEach(page=>{
+
+        const el=
+            document.getElementById(
+                map[page]
+            );
+
+        if(complete[page]){
+            el.classList.add("done");
+        }
+
+    });
+
+
+    const active=
+        document.querySelector(
+            ".page.active"
+        );
+
+    if(active){
+
+        const el=
+            document.getElementById(
+                map[active.id]
+            );
+
+        if(el){
+            el.classList.add("current");
+        }
+
+    }
+
+
+    pages.forEach(page=>{
+
+        const el=
+            document.getElementById(
+                map[page]
+            );
+
+        if(
+            !complete[page] &&
+            !canAccess(page)
+        ){
+            el.classList.add("locked");
+        }
+
+    });
+
+}
+
+
+/* =====================================================
+SCORE
+===================================================== */
+
+function addScore(points){
+
+    state.score=
+        Math.min(
+            100,
+            state.score+points
+        );
+
+    updateProgress();
+
+    showPoints(points);
+}
+
+
+function showPoints(points){
+
+    const popup=
+        document.getElementById(
+            "pointPopup"
+        );
+
+
+    document.getElementById(
+        "popupNumber"
+    ).textContent=
+        "+"+points;
+
+
+    popup.classList.remove("show");
+
+    void popup.offsetWidth;
+
+    popup.classList.add("show");
+
+}
+
+
+/* =====================================================
+PROGRESS
+===================================================== */
+
+function updateProgress(){
+
+    const activePage=
+        document.querySelector(
+            ".page.active"
+        );
+
+
+    if(!activePage)
+        return;
+
+
+    const current=
+        activePage.id;
+
+
+    const index=
+        pages.indexOf(current);
+
+
+    document.getElementById(
+        "progressText"
+    ).textContent=
+        (index+1)+" of "+pages.length;
+
+
+    document.getElementById(
+        "progressBar"
+    ).style.width=
+        (index/(pages.length-1))*100+"%";
+
+
+    document.getElementById(
+        "scoreText"
+    ).textContent=
+        "Score: "+state.score;
+
+
+    document.getElementById(
+        "finalScore"
+    ).textContent=
+        state.score;
+
+
+    updateNav();
+    updateMissionMap();
+    updateBadges();
+
+}
+
+
+/* =====================================================
+BADGES
+===================================================== */
+
+function unlockBadge(id){
+
+    const badge=
+        document.getElementById(id);
+
+    if(!badge)
+        return;
+
+    badge.classList.add("unlocked");
+
+}
+
+
+function updateBadges(){
+
+    if(state.wifiComplete)
+        unlockBadge("badgeWifi");
+
+    if(state.builderComplete)
+        unlockBadge("badgeBuilder");
+
+    if(state.traceComplete)
+        unlockBadge("badgePacket");
+
+    if(state.sortingComplete)
+        unlockBadge("badgeSort");
+
+    if(state.bugComplete)
+        unlockBadge("badgeBug");
+
+    if(
+        state.wifiComplete &&
+        state.builderComplete &&
+        state.traceComplete &&
+        state.bugComplete
+    ){
+        unlockBadge("badgeDetective");
+    }
+
+}
+
+
+/* =====================================================
+MISSION 1
+===================================================== */
+
+function wifiQuiz(button,correct){
+
+    const buttons=
+        document.querySelectorAll(
+            "#wifi .choice"
+        );
+
+
+    buttons.forEach(b=>{
+        b.disabled=true;
+    });
+
+
+    button.classList.add(
+        correct ? "good" : "bad"
+    );
+
+
+    const feedback=
+        document.getElementById(
+            "wifiFeedback"
+        );
+
+
+    feedback.className=
+        "feedback show "+
+        (correct ? "good" : "bad");
+
+
+    if(correct){
+
+        feedback.textContent=
+            "✅ Correct! Wi-Fi lets your Chromebook connect to a network without using a cable.";
+
+
+        if(!state.wifiComplete){
+
+            state.wifiComplete=true;
+
+            addScore(10);
+
+        }
+
+    }else{
+
+        feedback.textContent=
+            "👍 That's okay! Wi-Fi is a wireless way for your device to connect to a network.";
+
+
+        if(!state.wifiComplete){
+            state.wifiComplete=true;
+        }
+
+    }
+
+
+    document.getElementById(
+        "wifiNext"
+    ).disabled=false;
+
+
+    updateProgress();
+
+}
+
+
+/* =====================================================
+NETWORK BUILDER
+===================================================== */
+
+const canvas=
+    document.getElementById(
+        "canvas"
+    );
+
+
+const info={
+
+    chromebook:[
+        "💻",
+        "Chromebook",
+        "Your device"
+    ],
+
+    ap:[
+        "📡",
+        "Wi-Fi Access Point",
+        "Wireless connection"
+    ],
+
+    switch:[
+        "🔀",
+        "Network Switch",
+        "School network"
+    ],
+
+    router:[
+        "📡",
+        "Router",
+        "Gateway"
+    ],
+
+    internet:[
+        "🌍",
+        "Internet",
+        "Connected networks"
+    ],
+
+    server:[
+        "☁️",
+        "Website Server",
+        "Website"
+    ]
+
+};
+
+
+let nodes=[];
+let edges=[];
+let selected=null;
+let nodeId=0;
+
+
+/* =====================================================
+DRAG DEVICES
+===================================================== */
+
+document
+.querySelectorAll(".tool")
+.forEach(tool=>{
+
+    tool.addEventListener(
+        "dragstart",
+        e=>{
+
+            e.dataTransfer.setData(
+                "type",
+                tool.dataset.type
+            );
+
+        }
+    );
+
+});
+
+
+canvas.addEventListener(
+    "dragover",
+    e=>{
+        e.preventDefault();
+    }
+);
+
+
+canvas.addEventListener(
+    "drop",
+    e=>{
+
+        e.preventDefault();
+
+        const type=
+            e.dataTransfer.getData(
+                "type"
+            );
+
+        if(!type)
+            return;
+
+        const rect=
+            canvas.getBoundingClientRect();
+
+        addNode(
+            type,
+            e.clientX-rect.left-70,
+            e.clientY-rect.top-50
+        );
+
+    }
+);
+
+
+/* =====================================================
+ADD NODE
+===================================================== */
+
+function addNode(type,x,y){
+
+    if(
+        nodes.some(
+            n=>n.type===type
+        )
+    ){
+
+        const feedback=
+            document.getElementById(
+                "builderFeedback"
+            );
+
+        feedback.className=
+            "feedback show bad";
+
+        feedback.textContent=
+            "⚠️ You already placed this network part.";
+
+        return;
+    }
+
+
+    const d=
+        info[type];
+
+
+    const el=
+        document.createElement(
+            "div"
+        );
+
+
+    const node={
+
+        id:++nodeId,
+        type:type,
+        x:x,
+        y:y,
+        el:el
+
+    };
+
+
+    el.className="node";
+
+
+    el.innerHTML=`
+
+        <div class="node-icon">
+            ${d[0]}
+        </div>
+
+        <b>
+            ${d[1]}
+        </b>
+
+        <br>
+
+        <small>
+            ${d[2]}
+        </small>
+
+    `;
+
+
+    node.x=
+        Math.max(
+            3,
+            Math.min(
+                canvas.clientWidth-143,
+                x
+            )
+        );
+
+
+    node.y=
+        Math.max(
+            3,
+            Math.min(
+                canvas.clientHeight-115,
+                y
+            )
+        );
+
+
+    el.style.left=
+        node.x+"px";
+
+    el.style.top=
+        node.y+"px";
+
+
+    canvas.appendChild(el);
+
+    nodes.push(node);
+
+
+    el.addEventListener(
+        "click",
+        e=>{
+
+            e.stopPropagation();
+
+            selectNode(node);
+
+        }
+    );
+
+
+    makeDraggable(node);
+
+    drawLinks();
+
+}
+
+
+/* =====================================================
+DRAG NODE
+===================================================== */
+
+function makeDraggable(node){
+
+    let sx,sy,ox,oy;
+
+
+    node.el.addEventListener(
+        "pointerdown",
+        e=>{
+
+            e.stopPropagation();
+
+            sx=e.clientX;
+            sy=e.clientY;
+
+            ox=node.x;
+            oy=node.y;
+
+            node.el.setPointerCapture(
+                e.pointerId
+            );
+
+
+            function move(ev){
+
+                node.x=
+                    Math.max(
+                        0,
+                        Math.min(
+                            canvas.clientWidth-143,
+                            ox+ev.clientX-sx
+                        )
+                    );
+
+
+                node.y=
+                    Math.max(
+                        0,
+                        Math.min(
+                            canvas.clientHeight-115,
+                            oy+ev.clientY-sy
+                        )
+                    );
+
+
+                node.el.style.left=
+                    node.x+"px";
+
+                node.el.style.top=
+                    node.y+"px";
+
+                drawLinks();
+
+            }
+
+
+            function up(){
+
+                node.el.removeEventListener(
+                    "pointermove",
+                    move
+                );
+
+                node.el.removeEventListener(
+                    "pointerup",
+                    up
+                );
+
+            }
+
+
+            node.el.addEventListener(
+                "pointermove",
+                move
+            );
+
+            node.el.addEventListener(
+                "pointerup",
+                up
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+SELECT / CONNECT
+===================================================== */
+
+function selectNode(node){
+
+    if(!selected){
+
+        selected=node;
+
+        node.el.classList.add(
+            "selected"
+        );
+
+        return;
+    }
+
+
+    if(selected===node){
+
+        node.el.classList.remove(
+            "selected"
+        );
+
+        selected=null;
+
+        return;
+    }
+
+
+    const exists=
+        edges.some(
+            e=>
+                e.from===selected.id &&
+                e.to===node.id
+        );
+
+
+    if(!exists){
+
+        edges.push({
+            from:selected.id,
+            to:node.id
+        });
+
+    }
+
+
+    selected.el.classList.remove(
+        "selected"
+    );
+
+    selected=null;
+
+    drawLinks();
+
+}
+
+
+/* =====================================================
+DRAW ARROW LINKS
+===================================================== */
+
+function drawLinks(){
+
+    const svg=
+        document.getElementById(
+            "svg"
+        );
+
+
+    svg.innerHTML=`
+
+        <defs>
+
+            <marker
+                id="arrow"
+                markerWidth="14"
+                markerHeight="14"
+                refX="11"
+                refY="7"
+                orient="auto"
+                markerUnits="userSpaceOnUse">
+
+                <path
+                    d="M0 0 L14 7 L0 14 Z"
+                    fill="#2563eb">
+                </path>
+
+            </marker>
+
+        </defs>
+
+    `;
+
+
+    edges.forEach(edge=>{
+
+        const a=
+            nodes.find(
+                n=>n.id===edge.from
+            );
+
+        const b=
+            nodes.find(
+                n=>n.id===edge.to
+            );
+
+
+        if(!a||!b)
+            return;
+
+
+        const ax=a.x+70;
+        const ay=a.y+50;
+
+        const bx=b.x+70;
+        const by=b.y+50;
+
+
+        const dx=bx-ax;
+        const dy=by-ay;
+
+
+        const distance=
+            Math.sqrt(
+                dx*dx+
+                dy*dy
+            );
+
+
+        if(distance===0)
+            return;
+
+
+        const offset=76;
+
+
+        const startX=
+            ax+
+            (dx/distance)*
+            offset;
+
+
+        const startY=
+            ay+
+            (dy/distance)*
+            offset;
+
+
+        const endX=
+            bx-
+            (dx/distance)*
+            offset;
+
+
+        const endY=
+            by-
+            (dy/distance)*
+            offset;
+
+
+        const line=
+            document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "line"
+            );
+
+
+        line.setAttribute(
+            "x1",
+            startX
+        );
+
+        line.setAttribute(
+            "y1",
+            startY
+        );
+
+        line.setAttribute(
+            "x2",
+            endX
+        );
+
+        line.setAttribute(
+            "y2",
+            endY
+        );
+
+        line.setAttribute(
+            "stroke",
+            "#2563eb"
+        );
+
+        line.setAttribute(
+            "stroke-width",
+            "4"
+        );
+
+        line.setAttribute(
+            "stroke-linecap",
+            "round"
+        );
+
+        line.setAttribute(
+            "marker-end",
+            "url(#arrow)"
+        );
+
+
+        svg.appendChild(line);
+
+    });
+
+}
+
+
+/* =====================================================
+CHECK NETWORK
+===================================================== */
+
+function checkMap(){
+
+    const required=[
+        "chromebook",
+        "ap",
+        "switch",
+        "router",
+        "internet",
+        "server"
+    ];
+
+
+    const feedback=
+        document.getElementById(
+            "builderFeedback"
+        );
+
+
+    const haveAll=
+        required.every(
+            type=>
+                nodes.some(
+                    n=>n.type===type
+                )
+        );
+
+
+    if(!haveAll){
+
+        feedback.className=
+            "feedback show bad";
+
+        feedback.textContent=
+            "❌ Your network is missing one or more parts. Make sure all six network parts are on the map.";
+
+        return;
+    }
+
+
+    const chromebook=
+        nodes.find(
+            n=>n.type==="chromebook"
+        );
+
+    const ap=
+        nodes.find(
+            n=>n.type==="ap"
+        );
+
+    const networkSwitch=
+        nodes.find(
+            n=>n.type==="switch"
+        );
+
+    const router=
+        nodes.find(
+            n=>n.type==="router"
+        );
+
+    const internet=
+        nodes.find(
+            n=>n.type==="internet"
+        );
+
+    const server=
+        nodes.find(
+            n=>n.type==="server"
+        );
+
+
+    const requiredEdges=[
+
+        [chromebook.id,ap.id],
+        [ap.id,networkSwitch.id],
+        [networkSwitch.id,router.id],
+        [router.id,internet.id],
+        [internet.id,server.id]
+
+    ];
+
+
+    const correctDirections=
+        requiredEdges.every(
+            pair=>
+                edges.some(
+                    edge=>
+                        edge.from===pair[0] &&
+                        edge.to===pair[1]
+                )
+        );
+
+
+    const noExtraEdges=
+        edges.length===5;
+
+
+    if(
+        correctDirections &&
+        noExtraEdges
+    ){
+
+        feedback.className=
+            "feedback show good";
+
+
+        feedback.innerHTML=`
+
+            <div class="builder-success">
+                🎉 Excellent Network Detective!
+            </div>
+
+            <p>
+                Your school Wi-Fi network is correct.
+            </p>
+
+            <strong>
+                50 points earned!
+            </strong>
+
+        `;
+
+
+        if(!state.builderComplete){
+
+            state.builderComplete=true;
+
+            addScore(50);
+
+        }
+
+
+        document.getElementById(
+            "builderNext"
+        ).disabled=false;
+
+
+        updateProgress();
+
+    }else{
+
+        feedback.className=
+            "feedback show bad";
+
+
+        feedback.innerHTML=`
+
+            ❌ Not quite yet.
+
+            <br><br>
+
+            Check the direction of your arrows.
+
+            <br><br>
+
+            <strong>
+            Click the starting device first,
+            then click the device it sends information to.
+            </strong>
+
+            <br><br>
+
+            Correct path:
+
+            <br><br>
+
+            💻 → 📡 → 🔀 → 📡 → 🌍 → ☁️
+
+        `;
+
+
+        document.getElementById(
+            "builderNext"
+        ).disabled=true;
+
+    }
+
+}
+
+
+/* =====================================================
+CLEAR MAP
+===================================================== */
+
+function clearMap(){
+
+    nodes.forEach(
+        n=>n.el.remove()
+    );
+
+    nodes=[];
+
+    edges=[];
+
+    selected=null;
+
+    drawLinks();
+
+
+    const feedback=
+        document.getElementById(
+            "builderFeedback"
+        );
+
+
+    feedback.className=
+        "feedback show info";
+
+    feedback.textContent=
+        "🧹 Map cleared. Build the network again!";
+
+
+    document.getElementById(
+        "builderNext"
+    ).disabled=
+        !state.builderComplete;
+
+}
+
+
+/* =====================================================
+MISSION 3 PACKET SIMULATION
+===================================================== */
+
+let packetRunning=false;
+
+
+function runPacket(){
+
+    if(packetRunning)
+        return;
+
+
+    packetRunning=true;
+
+
+    const packet=
+        document.getElementById(
+            "simPacket"
+        );
+
+
+    const status=
+        document.getElementById(
+            "simStatus"
+        );
+
+
+    const sendButton=
+        document.getElementById(
+            "sendSearchBtn"
+        );
+
+
+    const nextButton=
+        document.getElementById(
+            "traceNext"
+        );
+
+
+    state.traceComplete=false;
+
+    nextButton.disabled=true;
+
+    sendButton.disabled=true;
+
+    document.getElementById(
+        "traceCompleteBanner"
+    ).classList.remove("show");
+
+
+    packet.textContent="📦";
+
+    packet.style.left="0%";
+
+
+    status.textContent=
+        "💻 The Chromebook prepares the search...";
+
+
+    setTimeout(()=>{
+
+        packet.style.left="18%";
+
+        status.textContent=
+            "📶 Wi-Fi sends the search to the Access Point.";
+
+    },900);
+
+
+    setTimeout(()=>{
+
+        packet.style.left="35%";
+
+        status.textContent=
+            "🔀 The Network Switch moves the request through the school network.";
+
+    },1800);
+
+
+    setTimeout(()=>{
+
+        packet.style.left="52%";
+
+        status.textContent=
+            "📡 The Router sends the request toward the Internet.";
+
+    },2700);
+
+
+    setTimeout(()=>{
+
+        packet.style.left="70%";
+
+        status.textContent=
+            "🌍 The request travels across the Internet.";
+
+    },3600);
+
+
+    setTimeout(()=>{
+
+        packet.style.left="96%";
+
+        status.textContent=
+            "☁️ The Website Server receives the request!";
+
+    },4500);
+
+
+    /* SERVER THINKING */
+
+    setTimeout(()=>{
+
+        packet.textContent="💡";
+
+        status.textContent=
+            "☁️ The Website Server finds the answer...";
+
+    },5400);
+
+
+    /* RETURN TRIP */
+
+    setTimeout(()=>{
+
+        packet.style.left="70%";
+
+        status.innerHTML=
+            '<span class="packet-return">📥 The answer begins travelling back!</span>';
+
+    },6300);
+
+
+    setTimeout(()=>{
+
+        packet.style.left="52%";
+
+        status.textContent=
+            "📡 The answer passes through the Router.";
+
+    },7200);
+
+
+    setTimeout(()=>{
+
+        packet.style.left="35%";
+
+        status.textContent=
+            "🔀 The Switch sends the answer through the school network.";
+
+    },8100);
+
+
+    setTimeout(()=>{
+
+        packet.style.left="18%";
+
+        status.textContent=
+            "📶 Wi-Fi delivers the answer to the Chromebook.";
+
+    },9000);
+
+
+    setTimeout(()=>{
+
+        packet.style.left="0%";
+
+        status.textContent=
+            "💻 The Chromebook receives the answer!";
+
+    },9900);
+
+
+    setTimeout(()=>{
+
+        packet.textContent="🎉";
+
+        status.textContent=
+            "✅ Search complete! The answer has returned to the Chromebook.";
+
+        state.traceComplete=true;
+
+        nextButton.disabled=false;
+
+        packetRunning=false;
+
+        document.getElementById(
+            "traceCompleteBanner"
+        ).classList.add("show");
+
+
+        /*
+           Packet completion bonus.
+        */
+
+        if(!state.packetBonus){
+
+            state.packetBonus=true;
+
+            addScore(5);
+
+        }
+
+
+        updateProgress();
+
+    },10800);
+
+}
+
+
+/* =====================================================
+SORTING ACTIVITY
+===================================================== */
+
+let draggedSortItem=null;
+
+
+document
+.querySelectorAll(".sort-item")
+.forEach(item=>{
+
+    item.addEventListener(
+        "dragstart",
+        e=>{
+
+            draggedSortItem=item;
+
+            e.dataTransfer.setData(
+                "text/plain",
+                item.dataset.sort
+            );
+
+        }
+    );
+
+});
+
+
+document
+.querySelectorAll(".sort-slot")
+.forEach(slot=>{
+
+    slot.addEventListener(
+        "dragover",
+        e=>{
+
+            e.preventDefault();
+
+            slot.classList.add("over");
+
+        }
+    );
+
+
+    slot.addEventListener(
+        "dragleave",
+        ()=>{
+            slot.classList.remove("over");
+        }
+    );
+
+
+    slot.addEventListener(
+        "drop",
+        e=>{
+
+            e.preventDefault();
+
+            slot.classList.remove("over");
+
+            if(!draggedSortItem)
+                return;
+
+
+            /*
+               Return existing item to bank
+               if the slot already contains one.
+            */
+
+            const existing=
+                slot.querySelector(
+                    ".sort-item"
+                );
+
+
+            if(existing){
+
+                document
+                .getElementById("sortBank")
+                .appendChild(existing);
+
+            }
+
+
+            slot.appendChild(
+                draggedSortItem
+            );
+
+
+            draggedSortItem=null;
+
+        }
+    );
+
+});
+
+
+function checkSorting(){
+
+    const slots=
+        document.querySelectorAll(
+            ".sort-slot"
+        );
+
+
+    let correct=true;
+
+
+    slots.forEach(slot=>{
+
+        const item=
+            slot.querySelector(
+                ".sort-item"
+            );
+
+
+        if(
+            !item ||
+            item.dataset.sort !==
+            slot.dataset.position
+        ){
+
+            correct=false;
+
+        }
+
+    });
+
+
+    const feedback=
+        document.getElementById(
+            "sortFeedback"
+        );
+
+
+    if(correct){
+
+        feedback.className=
+            "feedback show good";
+
+        feedback.innerHTML=
+            "🎉 Perfect! You know the correct Wi-Fi journey.";
+
+        if(!state.sortingComplete){
+
+            state.sortingComplete=true;
+
+            addScore(5);
+
+        }
+
+        updateProgress();
+
+    }else{
+
+        feedback.className=
+            "feedback show bad";
+
+        feedback.innerHTML=`
+            ❌ Not quite yet.
+
+            <br><br>
+
+            Remember:
+
+            <strong>
+            💻 → 📡 → 🔀 → 📡 → 🌍 → ☁️
+            </strong>
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+MISSION 4
+===================================================== */
+
+function bugAnswer(button,correct){
+
+    document
+    .querySelectorAll(
+        "#bug .choice"
+    )
+    .forEach(
+        b=>{
+            b.disabled=true;
+        }
+    );
+
+
+    button.classList.add(
+        correct ? "good" : "bad"
+    );
+
+
+    const feedback=
+        document.getElementById(
+            "bugFeedback"
+        );
+
+
+    feedback.className=
+        "feedback show "+
+        (correct ? "good" : "bad");
+
+
+    if(correct){
+
+        feedback.textContent=
+            "✅ Correct! The request should continue forward toward the Internet.";
+
+
+        document.getElementById(
+            "bugWhy"
+        ).textContent=
+            "The correct journey is Chromebook → Wi-Fi Access Point → Switch → Router → Internet → Website Server.";
+
+
+        if(!state.bugComplete){
+
+            state.bugComplete=true;
+
+            addScore(20);
+
+        }
+
+    }else{
+
+        feedback.textContent=
+            "👍 That's okay! The connection pointing backward is the mistake. The request should travel from the Chromebook toward the Website Server.";
+
+        document.getElementById(
+            "bugWhy"
+        ).textContent=
+            "Look carefully at the arrow pointing backward. Network requests should travel forward from the Chromebook toward the Website Server.";
+
+
+        if(!state.bugComplete){
+
+            state.bugComplete=true;
+
+        }
+
+    }
+
+
+    document.getElementById(
+        "bugNext"
+    ).disabled=false;
+
+
+    updateProgress();
+
+}
+
+
+/* =====================================================
+FINAL CHECKLIST
+===================================================== */
+
+function checkFinal(box){
+
+    const points=
+        Number(
+            box.dataset.points
+        );
+
+
+    if(box.checked){
+
+        state.finalChecks++;
+
+        addScore(points);
+
+    }else{
+
+        state.finalChecks--;
+
+        state.score=
+            Math.max(
+                0,
+                state.score-points
+            );
+
+        updateProgress();
+
+    }
+
+}
+
+
+/* =====================================================
+EXPLANATION
+===================================================== */
+
+const summary=
+    document.getElementById(
+        "summary"
+    );
+
+
+const printBtn=
+    document.getElementById(
+        "printBtn"
+    );
+
+
+summary.addEventListener(
+    "input",
+    ()=>{
+
+        const hasText=
+            summary.value.trim().length>0;
+
+
+        printBtn.disabled=
+            !hasText;
+
+
+        const hint=
+            document.getElementById(
+                "summaryHint"
+            );
+
+
+        if(hasText){
+
+            hint.className=
+                "feedback show good";
+
+            hint.textContent=
+                "✅ Great! Your explanation is ready. Click 'Show My Score'.";
+
+        }else{
+
+            hint.className=
+                "feedback show info";
+
+            hint.textContent=
+                "✏️ Write your explanation above to unlock your final score.";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+NAME MODAL
+===================================================== */
+
+function createCertificate(){
+
+    const explanation=
+        summary.value.trim();
+
+
+    if(!explanation){
+
+        alert(
+            "✏️ Please explain your Wi-Fi journey first."
+        );
+
+        return;
+    }
+
+
+    document
+    .getElementById(
+        "nameModal"
+    )
+    .classList.add("show");
+
+
+    const input=
+        document.getElementById(
+            "studentNameInput"
+        );
+
+
+    input.value="";
+
+    setTimeout(()=>{
+        input.focus();
+    },100);
+
+}
+
+
+/* =====================================================
+CLOSE MODAL
+===================================================== */
+
+function closeNameModal(){
+
+    document
+    .getElementById(
+        "nameModal"
+    )
+    .classList.remove("show");
+
+}
+
+
+/* =====================================================
+FINISH CERTIFICATE
+===================================================== */
+
+function finishCertificate(){
+
+    const name=
+        document
+        .getElementById(
+            "studentNameInput"
+        )
+        .value
+        .trim();
+
+
+    if(!name){
+
+        alert(
+            "👤 Please enter your name."
+        );
+
+        return;
+    }
+
+
+    const explanation=
+        summary.value.trim();
+
+
+    if(!explanation){
+
+        alert(
+            "✏️ Please explain your Wi-Fi journey first."
+        );
+
+        closeNameModal();
+
+        return;
+    }
+
+
+    document
+    .getElementById(
+        "certificateName"
+    )
+    .textContent=
+        name;
+
+
+    document
+    .getElementById(
+        "certificateScore"
+    )
+    .textContent=
+        state.score+" / 100";
+
+
+    document
+    .getElementById(
+        "certificateExplanation"
+    )
+    .textContent=
+        explanation;
+
+
+    document
+    .getElementById(
+        "certificateDate"
+    )
+    .textContent=
+        "Completed on "+
+        new Date().toLocaleDateString();
+
+
+    /*
+       Certificate badges.
+    */
+
+    const badgeContainer=
+        document.getElementById(
+            "certificateBadges"
+        );
+
+
+    badgeContainer.innerHTML="";
+
+
+    const badges=[];
+
+
+    if(state.wifiComplete)
+        badges.push("📶 Wi-Fi Rookie");
+
+    if(state.builderComplete)
+        badges.push("🗺️ Network Builder");
+
+    if(state.traceComplete)
+        badges.push("📦 Packet Pilot");
+
+    if(state.sortingComplete)
+        badges.push("🧩 Path Finder");
+
+    if(state.bugComplete)
+        badges.push("🐛 Bug Hunter");
+
+    if(
+        state.wifiComplete &&
+        state.builderComplete &&
+        state.traceComplete &&
+        state.bugComplete
+    ){
+        badges.push("🏆 Network Detective");
+    }
+
+
+    badges.forEach(name=>{
+
+        const badge=
+            document.createElement(
+                "div"
+            );
+
+        badge.className=
+            "certificate-badge";
+
+        badge.textContent=
+            name;
+
+        badgeContainer.appendChild(
+            badge
+        );
+
+    });
+
+
+    document
+    .getElementById(
+        "certificateArea"
+    )
+    .style.display=
+        "block";
+
+
+    closeNameModal();
+
+
+    document
+    .getElementById(
+        "certificateArea"
+    )
+    .scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+
+
+    document
+    .getElementById(
+        "finishFeedback"
+    ).className=
+        "feedback show good";
+
+
+    document
+    .getElementById(
+        "finishFeedback"
+    ).textContent=
+        "🎉 Your Network Detective score card is ready! You can now save it as a PNG.";
+
+}
+
+
+/* =====================================================
+SAVE SCORE CARD AS PNG
+===================================================== */
+
+async function savePNG(){
+
+    const certificate=
+        document.getElementById(
+            "certificate"
+        );
+
+
+    const name=
+        document
+        .getElementById(
+            "certificateName"
+        )
+        .textContent
+        .trim();
+
+
+    if(
+        !name ||
+        name==="Student Name"
+    ){
+
+        alert(
+            "🏆 Create your score card first."
+        );
+
+        return;
+    }
+
+
+    try{
+
+        const button=
+            document.querySelector(
+                ".certificate-buttons"
+            );
+
+
+        /*
+           Temporarily hide controls so
+           they never appear in the PNG.
+        */
+
+        button.style.display="none";
+
+
+        const canvasImage=
+            await html2canvas(
+                certificate,
+                {
+                    scale:2,
+                    backgroundColor:"#ffffff",
+                    useCORS:true,
+                    logging:false,
+                    allowTaint:false
+                }
+            );
+
+
+        button.style.display="block";
+
+
+        const link=
+            document.createElement(
+                "a"
+            );
+
+
+        const safeName=
+            name
+            .replace(
+                /[^a-z0-9]/gi,
+                "_"
+            );
+
+
+        link.download=
+            "WiFi_Quest_"+safeName+".png";
+
+
+        link.href=
+            canvasImage.toDataURL(
+                "image/png"
+            );
+
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+
+    }catch(error){
+
+        console.error(
+            "PNG export error:",
+            error
+        );
+
+
+        const button=
+            document.querySelector(
+                ".certificate-buttons"
+            );
+
+
+        button.style.display="block";
+
+
+        alert(
+            "⚠️ The score card could not be saved. Please try again."
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+MODAL CLICK OUTSIDE
+===================================================== */
+
+document
+.getElementById("nameModal")
+.addEventListener(
+    "click",
+    e=>{
+
+        if(
+            e.target.id==="nameModal"
+        ){
+
+            closeNameModal();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+ESCAPE MODAL
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    e=>{
+
+        if(
+            e.key==="Escape"
+        ){
+
+            closeNameModal();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+INITIALIZE
+===================================================== */
+
+updateProgress();
+updateMissionMap();
+updateBadges();
+
+</script>
+
+</body>
+
+</html>
