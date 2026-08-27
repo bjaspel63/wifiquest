@@ -576,6 +576,32 @@ WIFI
 }
 
 /* =====================================================
+EMAIL / POSTAL ANALOGY
+===================================================== */
+
+.email-postal-lesson{
+    overflow:hidden;
+}
+
+.email-postal-lesson .big-flow{
+    background:linear-gradient(135deg,#f8fbff,#fff);
+}
+
+.email-postal-lesson .flow-node{
+    min-height:165px;
+}
+
+@media(max-width:1000px){
+    .email-postal-lesson .flow{
+        flex-direction:column;
+    }
+
+    .email-postal-lesson .arrow{
+        transform:rotate(90deg);
+    }
+}
+
+/* =====================================================
 BUILDER
 ===================================================== */
 
@@ -1559,7 +1585,7 @@ MISSION 1
 
 <p class="muted">
 Before you build the school network,
-let's understand how Wi-Fi connects your Chromebook.
+let's investigate how a message is broken apart, addressed, and routed across networks.
 </p>
 
 
@@ -1642,24 +1668,129 @@ until they reach the website server.
 </div>
 
 
-<div class="card wifi-signal">
-
-<div class="device">💻</div>
-
-<div class="signal">📶</div>
-
-<div style="font-size:55px">📡</div>
+<div class="card email-postal-lesson">
 
 <h3>
-Chromebook → Wi-Fi Access Point
+📨 Disassemble a Message: From Email to the Postal System
 </h3>
 
 <p class="muted">
 
-Wi-Fi allows your Chromebook to communicate
-with the school's network without using a network cable.
+A complex message sent over a network can be easier to understand
+if we compare it with sending a package or letter through the postal system.
 
 </p>
+
+<div class="big-flow">
+
+<div class="flow-title">
+📬 THE POSTAL ANALOGY
+</div>
+
+<div class="flow">
+
+<div class="flow-node">
+<div class="flow-icon">📄</div>
+<div class="flow-name">Your Message</div>
+<div class="flow-desc">
+The email, photo, or file you want to send.
+</div>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="flow-node">
+<div class="flow-icon">✉️</div>
+<div class="flow-name">Data Packet</div>
+<div class="flow-desc">
+Information is packed into smaller pieces, like putting a message into envelopes.
+</div>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="flow-node">
+<div class="flow-icon">🏷️</div>
+<div class="flow-name">IP Address</div>
+<div class="flow-desc">
+A destination number helps identify where the packet needs to go.
+</div>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="flow-node">
+<div class="flow-icon">📮</div>
+<div class="flow-name">Router</div>
+<div class="flow-desc">
+Like a postal station, it looks at the destination and forwards the packet.
+</div>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="flow-node">
+<div class="flow-icon">🌊</div>
+<div class="flow-name">Across Networks</div>
+<div class="flow-desc">
+Packets can travel through many networks and even across oceans.
+</div>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="flow-node">
+<div class="flow-icon">☁️</div>
+<div class="flow-name">Destination Server</div>
+<div class="flow-desc">
+The destination computer receives the packets and uses them to deliver the information.
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="grid" style="margin-top:18px">
+
+<div class="card" style="background:#eff6ff;border-color:#bfdbfe">
+<h3>✉️ 1. Pack It</h3>
+<p class="muted">
+A large message can be broken into smaller pieces called <strong>data packets</strong>—like putting different parts of a message into separate envelopes.
+</p>
+</div>
+
+<div class="card" style="background:#f5f3ff;border-color:#ddd6fe">
+<h3>🏷️ 2. Stamp It</h3>
+<p class="muted">
+Each packet uses addressing information, including an <strong>IP address</strong>, to help identify its destination—like a destination address on an envelope.
+</p>
+</div>
+
+<div class="card" style="background:#ecfdf5;border-color:#bbf7d0">
+<h3>📮 3. Route It</h3>
+<p class="muted">
+<strong>Routers</strong> examine destination information and forward packets toward the right network, much like postal stations forwarding mail.
+</p>
+</div>
+
+</div>
+
+<div class="card" style="margin-top:18px;background:#fff7ed;border-color:#fed7aa">
+
+<h3>🌍 The Big Idea</h3>
+
+<p class="muted">
+
+Your message does not travel as one giant object. It is divided into packets, given destination information, and forwarded from network to network. Some packets may travel very long distances—even across oceans—before reaching the destination.
+
+</p>
+
+<div style="font-size:22px;font-weight:900;text-align:center;padding:15px;background:white;border-radius:12px">
+📨 Message → ✉️ Packets → 🏷️ IP Address → 📮 Routers → 🌍 Networks → ☁️ Destination
+</div>
+
+</div>
 
 </div>
 
@@ -1672,21 +1803,21 @@ with the school's network without using a network cable.
 
 <p>
 <strong>
-What does Wi-Fi allow your Chromebook to do?
+In our postal analogy, what is an IP address most like?
 </strong>
 </p>
 
 
 <button class="choice" onclick="wifiQuiz(this,true)">
-📶 Connect to a network without a cable
+🏷️ A destination number or address on an envelope
 </button>
 
 <button class="choice" onclick="wifiQuiz(this,false)">
-🔋 Charge the Chromebook
+✉️ The message inside the envelope
 </button>
 
 <button class="choice" onclick="wifiQuiz(this,false)">
-🖨️ Turn the Chromebook into a printer
+📮 The postal station that forwards the envelope
 </button>
 
 
@@ -3021,7 +3152,7 @@ function wifiQuiz(button,correct){
     if(correct){
 
         feedback.textContent=
-            "✅ Correct! Wi-Fi lets your Chromebook connect to a network without using a cable.";
+            "✅ Correct! An IP address works like destination information. It helps the network know where the data should go.";
 
 
         if(!state.wifiComplete){
@@ -3035,7 +3166,7 @@ function wifiQuiz(button,correct){
     }else{
 
         feedback.textContent=
-            "👍 That's okay! Wi-Fi is a wireless way for your device to connect to a network.";
+            "👍 That's okay! Think of the analogy: the IP address is like the destination address or number that helps the packet reach the right place.";
 
 
         if(!state.wifiComplete){
